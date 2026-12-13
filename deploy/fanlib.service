@@ -1,3 +1,4 @@
+# 示例单元：把 ExecStart 里两个路径改成你自己的安装目录
 [Unit]
 Description=fanlib anime library service (jellyfin replacement for animeko)
 After=network-online.target
