@@ -161,10 +161,10 @@ def read_text(path):
 DEFAULT_CONFIG = {
     "listen": "0.0.0.0",
     "port": 15022,
-    "mediaRoot": "/vol2/1000/qBittorrent/ANI-RSS/Media",
+    "mediaRoot": "",              # 媒体库目录；相对路径按 config 文件所在目录解析
     "seriesRoots": ["番剧", "已完结番剧"],
     "movieRoots": ["剧场版"],
-    "aniRssConfig": "/vol1/1000/Docker/ANI-RSS/config/ani.v2.json",
+    "aniRssConfig": "",           # ani-rss 的 ani.v2.json；留空跳过补匹配
     "libraryFile": "",            # 默认 = config 同目录/library.json
     "apiKey": "",                 # animeko「ApiKey 认证模式」用的密钥
     "users": {},                  # 用户名密码模式: {"fanlib": "密码"}
@@ -183,8 +183,14 @@ def load_config(path):
         raise SystemExit("config %s 必须是 JSON 对象" % path)
     cfg.update(user_cfg)
     cfg["_configPath"] = os.path.abspath(path)
+    cfgdir = os.path.dirname(cfg["_configPath"])
+    # 相对路径按 config 文件所在目录解析（绝对路径原样用），换机器不用改出一模一样的目录
+    for k in ("mediaRoot", "aniRssConfig", "libraryFile"):
+        v = cfg.get(k) or ""
+        if v and not os.path.isabs(v):
+            cfg[k] = os.path.normpath(os.path.join(cfgdir, v))
     if not cfg.get("libraryFile"):
-        cfg["libraryFile"] = os.path.join(os.path.dirname(cfg["_configPath"]), "library.json")
+        cfg["libraryFile"] = os.path.join(cfgdir, "library.json")
     return cfg
 
 
