@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Probe ani-rss config + data model on the NAS. Read-only."""
+"""Probe ani-rss config + data model on the NAS. Read-only.
+
+默认路径是作者 NAS 部署的例子；跑之前改成自己的环境，或用环境变量
+FANLIB_PROBE_CFG 覆盖。
+"""
 import json, os
 
-CFG = "/vol1/1000/Docker/ANI-RSS/config"
+CFG = os.environ.get("FANLIB_PROBE_CFG", "/vol1/1000/Docker/ANI-RSS/config")
 
 def trunc(v, n=300):
     s = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else str(v)
