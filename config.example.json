@@ -1,0 +1,17 @@
+{
+  "_说明": "fanlib 配置示例。复制到部署目录改名 config.json 后按需修改。",
+  "listen": "0.0.0.0",
+  "port": 15022,
+  "mediaRoot": "/vol2/1000/qBittorrent/ANI-RSS/Media",
+  "seriesRoots": ["番剧", "已完结番剧"],
+  "movieRoots": ["剧场版"],
+  "aniRssConfig": "/vol1/1000/Docker/ANI-RSS/config/ani.v2.json",
+  "libraryFile": "/vol1/1000/Docker/fanlib/library.json",
+  "apiKey": "换成一个随机长字符串（animeko ApiKey 模式用）",
+  "users": { "fanlib": "换成一个密码（animeko 用户名密码模式用）" },
+  "scanIntervalSeconds": 300,
+  "bgmApi": "https://api.bgm.tv",
+  "bgmToken": "",
+  "episodeCacheHours": 24,
+  "autoSearchBind": true
+}
