@@ -1,0 +1,14 @@
+{
+  "listen": "127.0.0.1",
+  "port": 15022,
+  "mediaRoot": "C:/Users/Administrator/Documents/Strata/Workspace/fanlib/test/media",
+  "seriesRoots": ["番剧"],
+  "movieRoots": ["剧场版"],
+  "aniRssConfig": "C:/Users/Administrator/Documents/Strata/Workspace/fanlib/test/ani.v2.json",
+  "libraryFile": "C:/Users/Administrator/Documents/Strata/Workspace/fanlib/test/library.json",
+  "apiKey": "testkey123",
+  "users": { "fanlib": "testpass" },
+  "scanIntervalSeconds": 120,
+  "bgmApi": "https://api.bgm.tv",
+  "autoSearchBind": true
+}
