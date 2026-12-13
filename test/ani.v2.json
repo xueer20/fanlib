@@ -1,0 +1,41 @@
+[
+  {
+    "sort": 1,
+    "id": "test-uuid-a",
+    "mikanTitle": "青之箱",
+    "url": "https://mikanime.tv/RSS/Bangumi?bangumiId=9999&subgroupid=1",
+    "title": "青之箱 (2024) {tmdb-207347}",
+    "jpTitle": "アオのハコ",
+    "offset": 0,
+    "releaseDate": "2024-10-03",
+    "year": 2024,
+    "month": 10,
+    "date": 3,
+    "weekLabel": "星期四",
+    "season": 1,
+    "subgroup": "测试字幕组",
+    "match": [],
+    "exclude": [],
+    "enable": true,
+    "ova": false,
+    "type": "mikan",
+    "bgmUrl": "https://bgm.tv/subject/460306",
+    "score": 7.0,
+    "currentEpisodeNumber": 2,
+    "totalEpisodeNumber": 25,
+    "tmdb": { "id": "207347", "name": "青之箱" }
+  },
+  {
+    "id": "test-uuid-b",
+    "mikanTitle": "剧场版 测试电影",
+    "url": "https://mikanime.tv/RSS/Bangumi?bangumiId=8888&subgroupid=2",
+    "title": "剧场版 测试电影 (2025) {tmdb-1218925}",
+    "jpTitle": "テスト映画",
+    "offset": 0,
+    "season": 1,
+    "ova": true,
+    "type": "mikan",
+    "bgmUrl": "https://bgm.tv/subject/470660",
+    "enable": true
+  }
+]
