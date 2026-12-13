@@ -1,0 +1,5 @@
+__pycache__/
+test/media/
+test/library.json
+*.png
+.github-token
