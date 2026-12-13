@@ -1,0 +1,12 @@
+[Unit]
+Description=fanlib anime library service (jellyfin replacement for animeko)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /vol1/1000/Docker/fanlib/fanlib.py --config /vol1/1000/Docker/fanlib/config.json
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
