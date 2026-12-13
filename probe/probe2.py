@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Probe 2: full ani-rss subscription record + media dir structure + NFO samples. Read-only."""
+"""Probe 2: full ani-rss subscription record + media dir structure + NFO samples. Read-only.
+
+下面两个路径是作者 NAS 部署的例子；跑之前改成自己的环境，或用环境变量
+FANLIB_PROBE_ANI / FANLIB_PROBE_MEDIA 覆盖。
+"""
 import json, os, glob
 
-CFG_ANI = "/vol1/1000/Docker/ANI-RSS/config/ani.v2.json"
-MEDIA = "/vol2/1000/qBittorrent/ANI-RSS/Media"
+CFG_ANI = os.environ.get("FANLIB_PROBE_ANI", "/vol1/1000/Docker/ANI-RSS/config/ani.v2.json")
+MEDIA = os.environ.get("FANLIB_PROBE_MEDIA", "/vol2/1000/qBittorrent/ANI-RSS/Media")
 
 subs = json.load(open(CFG_ANI, encoding="utf-8"))
 print("### subscription records: %d" % len(subs))
