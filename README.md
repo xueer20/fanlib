@@ -27,15 +27,17 @@ ani-rss(订阅/下载/整理/写nfo) → qBittorrent → Media 目录
 - 播放进度（animeko→Bangumi 已覆盖）。
 - 不动你的文件（只读 Media 目录；库数据存在自己的 library.json）。
 
-## 部署（NAS / fnOS）
+## 部署（NAS / fnOS / 任何 Linux）
 
-1. 建目录 `/vol1/1000/Docker/fanlib/`，放入 `fanlib.py` 和 `config.json`（参考 `config.example.json`）。
-2. `config.json` 关键字段：
-   - `mediaRoot`: `/vol2/1000/qBittorrent/ANI-RSS/Media`
-   - `aniRssConfig`: `/vol1/1000/Docker/ANI-RSS/config/ani.v2.json`
+1. 建一个目录（任意位置，比如 `/opt/fanlib`），放入 `fanlib.py` 和 `config.json`（参考 `config.example.json`）。
+2. `config.json` 关键字段——**路径相对、绝对都行**：相对路径按 config 文件所在目录解析，
+   不必复刻作者那套 `/vol1`、`/vol2` 目录：
+   - `mediaRoot`: 你的媒体库目录（ani-rss/qBittorrent 整理出来的那个目录）
+   - `aniRssConfig`: ani-rss 的 `ani.v2.json` 路径（补匹配用；留空跳过）
+   - `libraryFile`: 库数据文件，默认 = config 同目录的 `library.json`
    - `apiKey`: 随机长字符串（animeko ApiKey 模式用）
    - `users`: `{"fanlib": "密码"}`（animeko 用户名密码模式用，二选一即可）
-3. systemd（`/etc/systemd/system/fanlib.service`）：
+3. systemd（示例单元——**把里面两个路径改成你自己的安装目录**）：
 
 ```ini
 [Unit]
@@ -62,10 +64,10 @@ journalctl -u fanlib -f        # 看日志
 ## animeko 配置
 
 数据源管理 → 添加「Jellyfin」：
-- 服务器地址：
-  - 同局域网：`http://192.168.110.100:15022`
-  - EasyTier：`http://10.126.126.1:15022`
-  - 外网（IPv6 直连）：`http://[NAS的v6]:15022`
+- 服务器地址：填**观看设备能摸到 NAS :15022 的任意地址**——同局域网 IP、你自己的公网入口
+  （反代/域名/虚拟网，怎么通怎么填）。下面是作者环境的例子，仅供参考别照抄：
+  局域网 `http://192.168.110.100:15022`、EasyTier 虚拟网 `http://10.126.126.1:15022`、
+  Lucky 反代的公网域名 `https://fanlib.xueer20.cn:8888`。
 - 认证方式 **ApiKey**：User ID 填 `fanlib`（任意非空），API Key 填 config 里的 `apiKey`
 - 或认证方式 **用户名密码**：`fanlib` / config 里的密码
 - 播放模式：`download`（默认）即可
